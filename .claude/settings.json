@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run dev)",
+      "Bash(npm run build)",
+      "Bash(npm run lint)",
+      "Bash(npx vercel)",
+      "Bash(npx vercel --prod)",
+      "Bash(npm install *)",
+      "Bash(npx next lint)"
+    ]
+  }
+}

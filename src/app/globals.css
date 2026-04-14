@@ -1,26 +1,65 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ─── Color & Spacing Tokens ─────────────────────────────────────────────────
+   Defined in @theme so Tailwind v4 generates both CSS variables on :root
+   AND utility classes: bg-bg, text-muted, border-border, bg-accent-hover, etc.
+   ─────────────────────────────────────────────────────────────────────────── */
+@theme {
+  /* Backgrounds */
+  --color-bg:           #0a0a0a;
+  --color-bg-secondary: #111111;
+  --color-bg-elevated:  #1a1a1a;
+
+  /* Text */
+  --color-text:     #f5f0e8;
+  --color-muted:    #8a8070;
+  --color-tertiary: #5a5348;
+
+  /* Interactive */
+  --color-accent:       #4A6CF7;
+  --color-accent-hover: #5B7CF8;
+
+  /* Detail */
+  --color-gold:   #c9a84c;
+  --color-border: #222222;
+
+  /* Status */
+  --color-success: #34D399;
+
+  /* Extended spacing (8px base grid) */
+  --spacing-18: 72px;
+  --spacing-22: 88px;
+  --spacing-26: 104px;
 }
 
+/* ─── Font Tokens ─────────────────────────────────────────────────────────────
+   @theme inline makes utilities reference runtime CSS variables rather than
+   baking values in — required because next/font injects --font-playfair etc.
+   onto <html> after hydration, not at build time.
+   ─────────────────────────────────────────────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-playfair);
+  --font-body:    var(--font-dm-sans);
+  --font-mono:    var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ─── Body Defaults ──────────────────────────────────────────────────────── */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body), "DM Sans", sans-serif;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Selection ──────────────────────────────────────────────────────────── */
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+::-moz-selection {
+  background-color: var(--color-accent);
+  color: var(--color-text);
 }
