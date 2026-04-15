@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { playfair, dmSans, jetbrainsMono } from "@/lib/fonts";
+import SmoothScroll from "@/components/layout/SmoothScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export default function RootLayout({
       className={`${playfair.variable} ${dmSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );
