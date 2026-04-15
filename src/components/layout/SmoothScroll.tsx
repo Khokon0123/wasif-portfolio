@@ -4,6 +4,7 @@ import { useEffect, type ReactNode } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { setLenis } from "@/lib/lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,6 +22,8 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
       smoothWheel: true,
     });
 
+    setLenis(lenis);
+
     // Single animation driver: GSAP ticker → lenis.raf → DOM scroll position
     // gsap ticker time is in seconds; lenis.raf expects milliseconds
     const onTick = (time: number) => lenis.raf(time * 1000);
@@ -36,6 +39,7 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
     return () => {
       gsap.ticker.remove(onTick);
       lenis.destroy();
+      setLenis(null);
     };
   }, []);
 

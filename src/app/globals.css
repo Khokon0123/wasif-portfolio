@@ -53,6 +53,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* ─── Page fade-in ───────────────────────────────────────────────────────── */
+@keyframes page-enter {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+body {
+  animation: page-enter 400ms ease-out both;
+}
+
 /* ─── Selection ──────────────────────────────────────────────────────────── */
 ::selection {
   background-color: var(--color-accent);
@@ -62,4 +72,31 @@ body {
 ::-moz-selection {
   background-color: var(--color-accent);
   color: var(--color-text);
+}
+
+/* ─── Focus states ───────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ─── Skip-to-content link ───────────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.5rem 1rem;
+  background: var(--color-accent);
+  color: var(--color-text);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 1rem;
 }

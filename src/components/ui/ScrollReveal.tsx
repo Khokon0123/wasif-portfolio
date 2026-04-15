@@ -3,8 +3,13 @@
 import { useRef, useEffect, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { CustomEase } from "gsap/CustomEase";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, CustomEase);
+// Guard: GSAP deduplicates by name, but calling create() twice still warns
+if (!CustomEase.get("portfolio")) {
+  CustomEase.create("portfolio", "M0,0 C0.22,1 0.36,1 1,1");
+}
 
 const DIRECTION_MAP = {
   up:    { x: 0,   y: 40  },
@@ -46,7 +51,7 @@ export default function ScrollReveal({
         x: 0,
         y: 0,
         duration: 0.6,
-        ease: "power3.out",
+        ease: "portfolio",
         delay,
         scrollTrigger: {
           trigger: el,

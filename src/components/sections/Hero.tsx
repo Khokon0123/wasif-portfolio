@@ -76,7 +76,7 @@ export default function Hero() {
         </p>
 
         {/* Headline — word-by-word reveal */}
-        <h1 className="font-display text-6xl md:text-7xl lg:text-8xl text-text leading-none mb-8">
+        <h1 className="font-display text-5xl md:text-7xl lg:text-8xl text-text leading-none mb-8">
           {WORDS.map((word, i) => (
             <span key={i} className="inline-block overflow-hidden leading-[1.1]">
               <span

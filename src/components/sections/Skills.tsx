@@ -42,7 +42,7 @@ export default function Skills() {
           {SKILL_GROUPS.map(({ category, skills }) => (
             <div
               key={category}
-              className="shrink-0 w-64 border border-border p-6"
+              className="shrink-0 w-64 border border-border p-6 transition-colors duration-200 hover:border-accent/40"
             >
               <p className="font-mono text-gold text-xs tracking-[3px] uppercase mb-6">
                 {category}
